@@ -5,8 +5,8 @@ function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Usamos /api/monitored-projects, que será redirigido por el proxy
-    // al servicio de backend en el entorno de Kubernetes.
+    // Usamos /api/monitored-projects, que será redirigido por el proxy de Nginx
+    // al servicio de backend en el entorno de Cloud Run.
     fetch('/api/monitored-projects')
       .then(response => {
         if (!response.ok) {
