@@ -1,0 +1,5 @@
+# Web framework
+fastapi
+
+# ASGI server
+uvicorn[standard]

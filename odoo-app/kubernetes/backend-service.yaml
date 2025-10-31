@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  # Nombre único para nuestro Service.
+  # Es una buena práctica que coincida con el nombre de la app que expone.
+  name: backend-service
+spec:
+  # --- Tipo de Service ---
+  # ClusterIP: Expone el servicio solo dentro del clúster.
+  # Otros tipos comunes son NodePort (expone en un puerto de cada nodo)
+  # y LoadBalancer (crea un balanceador de carga en la nube).
+  type: ClusterIP
+  selector:
+    # ¡Esta es la clave! El selector le dice al Service a qué Pods
+    # debe dirigir el tráfico. Debe coincidir exactamente con las
+    # etiquetas de los Pods que definimos en nuestro backend-deployment.yaml.
+    app: backend
+  ports:
+    - protocol: TCP
+      # El puerto en el que el Service estará escuchando.
+      # Otros servicios dentro del clúster usarán este puerto para conectarse.
+      port: 80
+      # El puerto al que el Service redirigirá el tráfico.
+      # Debe coincidir con el 'containerPort' de nuestros Pods del backend.
+      targetPort: 8080

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend-container
+        # ¡IMPORTANTE! Reemplaza esto con la ruta a tu imagen
+        # de frontend en Google Artifact Registry.
+        image: gcr.io/TU_PROYECTO_GCP/frontend:latest
+        ports:
+        # El puerto que Nginx expone (definido en su Dockerfile).
+        - containerPort: 80
+        # --- Health Checks ---
+        # Para Nginx, una simple petición a la raíz es suficiente para
+        # saber si el servidor está funcionando.
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        resources:
+          # El frontend es ligero, por lo que necesita menos recursos que el backend.
+          requests:
+            memory: "128Mi"
+            cpu: "100m" # 10% de un vCPU
+          limits:
+            memory: "256Mi"
+            cpu: "250m" # 25% de un vCPU

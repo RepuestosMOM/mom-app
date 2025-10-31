@@ -1,0 +1,8 @@
+# Framework para crear la API
+fastapi
+
+# Servidor para correr la aplicación
+uvicorn
+
+# Librería de Google Cloud para acceder a las métricas
+google-cloud-monitoring
