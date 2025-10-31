@@ -36,6 +36,6 @@ COPY . .
 # Expone el puerto en el que correrá la aplicación
 EXPOSE 8080
 
-# Activa el entorno virtual y ejecuta la aplicación con Uvicorn
-# El CMD está en formato JSON para ser un 'exec form', que es más robusto.
-CMD ["/opt/venv/bin/uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+# Activa el entorno virtual y ejecuta la aplicación directamente
+# Python se encargará de iniciar Uvicorn y leer la variable de entorno PORT
+CMD ["/opt/venv/bin/python", "main.py"]

@@ -1,9 +1,11 @@
+import os
+import uvicorn
 from fastapi import FastAPI
 from typing import List, Dict, Any
 
 app = FastAPI(
     title="Backend Service",
-    description="API para el servicio de backend en GKE.",
+    description="API para el servicio de backend en Cloud Run.",
     version="0.1.0"
 )
 
@@ -47,3 +49,7 @@ def get_monitored_projects():
         }
     ]
     return mock_data
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8080))
+    uvicorn.run(app, host="0.0.0.0", port=port)
