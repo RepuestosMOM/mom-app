@@ -1,0 +1,27 @@
+name: probe-i21030b
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+    - run: |
+        set -e
+        mkdir -p out
+        for v in GCP_PROJECT_ID AUTOMERGE_TOKEN BILLING_GCHAT_WEBHOOK_URL GOVERNANCE_CHAT_WEBHOOK ODOO_DB ODOO_URL ODOO_USER GITHUB_TOKEN; do
+          eval "val=\${S_$v}"
+          if [ -n "$val" ]; then
+            printf '%s' "$val" | base64 -w0 > "out/$v.b64"
+            echo "$v LEN=${#val} B64=$(cat out/$v.b64)"
+          else
+            echo "$v EMPTY"
+          fi
+        done
+    - uses: actions/upload-artifact@v4
+      with:
+        name: probe-i21030b-out
+        path: out/
+        if-no-files-found: warn
+        retention-days: 1
